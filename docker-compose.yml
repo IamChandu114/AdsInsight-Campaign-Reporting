@@ -1,0 +1,17 @@
+# NOTE: not executed during development (no Docker daemon available); tests use SQLite + mongomock.
+services:
+  postgres:
+    image: postgres:16
+    environment: { POSTGRES_USER: ads, POSTGRES_PASSWORD: ads, POSTGRES_DB: ads }
+    ports: ["5432:5432"]
+  mongo:
+    image: mongo:7
+    ports: ["27017:27017"]
+  api:
+    build: ./api
+    environment:
+      DATABASE_URL: postgresql+psycopg://ads:ads@postgres:5432/ads
+      MONGO_URI: mongodb://mongo:27017
+      ADSINSIGHT_API_KEY: change-me
+    depends_on: [postgres, mongo]
+    ports: ["8000:8000"]
